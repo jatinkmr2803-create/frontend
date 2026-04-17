@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Transform long YouTube videos into viral vertical shorts with AI-powered transcription and viral segment detection." />
+  <title>ShortsCut — AI YouTube Shorts Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ─── Ambient Background ─── -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- ─── Main Container ─── -->
+  <main id="app">
+    <!-- ─── Header ─── -->
+    <header class="header fade-in" id="main-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#logo-grad)"/>
+            <path d="M14 11L25 18L14 25V11Z" fill="white" fill-opacity="0.95"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#2dd4bf"/>
+                <stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">ShortsCut</span>
+      </div>
+      <div class="header-right">
+        <div class="header-status" id="header-status">
+          <span class="status-dot"></span>
+          <span class="status-text">Checking...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── Hero ─── -->
+    <section class="hero fade-in delay-1">
+      <h1 class="hero-title">
+        YouTube → <span class="gradient-text">Viral Shorts</span>
+      </h1>
+      <p class="hero-subtitle">
+        Paste a link. Get scroll-stopping vertical clips with AI captions — in minutes.
+      </p>
+    </section>
+
+    <!-- ─── Input Card ─── -->
+    <section class="input-section fade-in delay-2">
+      <div class="glass-card input-card">
+        <form id="process-form" autocomplete="off">
+          <div class="input-row">
+            <div class="input-wrapper">
+              <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <input type="url" id="youtube-url" placeholder="https://youtube.com/watch?v=..." required aria-label="YouTube video URL" />
+            </div>
+            <button type="submit" id="submit-btn" class="btn-primary">
+              <span class="btn-content">
+                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span class="btn-text">Generate</span>
+              </span>
+              <span class="btn-loader" aria-hidden="true">
+                <svg class="spinner" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="50 70" stroke-linecap="round"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="options-row">
+            <div class="option-group">
+              <label for="caption-style">Caption Style</label>
+              <select id="caption-style">
+                <option value="yellow_stroke">Yellow Bold</option>
+                <option value="white_glow">White Glow</option>
+                <option value="highlighter">Highlighter</option>
+                <option value="tiktok_bold">TikTok Bold</option>
+                <option value="neon_green">Neon Green</option>
+                <option value="hot_pink">Hot Pink</option>
+              </select>
+            </div>
+            <div class="option-group">
+              <label for="max-shorts">Max Shorts</label>
+              <select id="max-shorts">
+                <option value="3">3</option>
+                <option value="5" selected>5</option>
+                <option value="8">8</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ─── Progress Section ─── -->
+    <section class="progress-section" id="progress-section" hidden>
+      <div class="glass-card progress-card">
+        <!-- Top bar: title + badge -->
+        <div class="progress-header">
+          <div>
+            <h2 class="progress-title" id="progress-title">Processing your video...</h2>
+            <p class="progress-job-id" id="progress-job-id">—</p>
+          </div>
+          <div class="progress-badge" id="progress-badge">processing</div>
+        </div>
+
+        <!-- Main progress bar -->
+        <div class="progress-bar-container">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
+            <div class="progress-bar-glow" id="progress-bar-glow" style="left: 0%"></div>
+          </div>
+          <span class="progress-percent" id="progress-percent">0%</span>
+        </div>
+
+        <!-- Step detail -->
+        <div class="step-detail-row" id="step-detail-row">
+          <span class="step-detail-icon">
+            <svg class="spinner-sm" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="50 70" stroke-linecap="round"/></svg>
+          </span>
+          <span class="step-detail-text" id="step-detail-text">Initializing...</span>
+        </div>
+
+        <!-- Pipeline visual steps -->
+        <div class="pipeline-steps" id="pipeline-steps">
+          <div class="p-step" data-step="downloading">
+            <div class="p-step-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <div class="p-step-info">
+              <span class="p-step-name">Download</span>
+              <span class="p-step-desc">480p video</span>
+            </div>
+            <div class="p-step-status"></div>
+          </div>
+          <div class="p-step" data-step="extracting">
+            <div class="p-step-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <div class="p-step-info">
+              <span class="p-step-name">Extract Audio</span>
+              <span class="p-step-desc">Opus format</span>
+            </div>
+            <div class="p-step-status"></div>
+          </div>
+          <div class="p-step" data-step="transcribing">
+            <div class="p-step-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </div>
+            <div class="p-step-info">
+              <span class="p-step-name">Transcribe</span>
+              <span class="p-step-desc">Groq Whisper</span>
+            </div>
+            <div class="p-step-status"></div>
+          </div>
+          <div class="p-step" data-step="detecting">
+            <div class="p-step-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <div class="p-step-info">
+              <span class="p-step-name">Detect Viral</span>
+              <span class="p-step-desc">AI scoring</span>
+            </div>
+            <div class="p-step-status"></div>
+          </div>
+          <div class="p-step" data-step="rendering">
+            <div class="p-step-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/><line x1="17" y1="17" x2="22" y2="17"/></svg>
+            </div>
+            <div class="p-step-info">
+              <span class="p-step-name">Render Shorts</span>
+              <span class="p-step-desc">FFmpeg encode</span>
+            </div>
+            <div class="p-step-status"></div>
+          </div>
+        </div>
+
+        <!-- Live info row -->
+        <div class="live-info" id="live-info" hidden>
+          <div class="info-chip" id="info-title" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            <span id="info-title-text">—</span>
+          </div>
+          <div class="info-chip" id="info-duration" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="info-duration-text">—</span>
+          </div>
+          <div class="info-chip" id="info-segments" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span id="info-segments-text">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Results Section ─── -->
+    <section class="results-section" id="results-section" hidden>
+      <div class="results-header">
+        <div class="results-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div>
+          <h2 class="results-title">Your Shorts are Ready</h2>
+          <p class="results-subtitle" id="results-subtitle">—</p>
+        </div>
+      </div>
+      <div class="results-grid" id="results-grid"></div>
+    </section>
+
+    <!-- ─── Toast ─── -->
+    <div class="toast" id="error-toast" role="alert" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      <span id="error-message">Something went wrong.</span>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
